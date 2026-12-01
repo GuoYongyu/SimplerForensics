@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08111f">
+  <title>IP 地理位置查询 · SimplerForensics</title>
+  <link rel="stylesheet" href="../assets/style.css?v=20261112-3">
+  <link rel="stylesheet" href="style.css?v=20261201-3">
+  <link rel="icon" type="image/x-icon" href="../assets/favicon.ico">
+  <script defer src="../assets/nav.js?v=20261113-1"></script>
+  <script type="module" src="app.js?v=20261201-3"></script>
+  <link rel="stylesheet" href="../assets/typography.css?v=20261112-10">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../assets/icons/brand.svg" alt=""><span>SimplerForensics<small>LOCAL TOOLKIT</small></span></a>
+    <span class="local-badge"><i></i> 仅在本地运行</span>
+  </header>
+  <main class="page-shell ip-shell">
+    <div class="breadcrumbs"><a href="../index.html">工具集</a><span>›</span><span>IP 地理位置查询</span></div>
+    <section class="page-heading"><div><p class="kicker">03 / IP GEOLOCATION</p><h1>IP 地理位置查询</h1><p>输入 IP，即可对照三个离线来源的国家、地区、城市和 ASN 结果。</p></div><span class="chip">离线查询 · 不上传 IP</span></section>
+
+    <section class="panel ip-query-panel" aria-labelledby="query-title">
+      <div class="ip-section-head"><div><p class="kicker">QUICK LOOKUP</p><h2 id="query-title">查询 IP 地址</h2></div><span class="subtle" id="loaded-count">3 个内置来源 · 按需加载</span></div>
+      <div class="ip-query-row"><label class="ip-input-wrap" for="ip-input"><span class="field-label">IPv4 或 IPv6 地址</span><input class="field" id="ip-input" type="text" inputmode="text" autocomplete="off" spellcheck="false" placeholder="例如 8.8.8.8 或 2001:4860:4860::8888"></label><button class="btn btn-primary" id="lookup-ip" type="button">查询位置 <span aria-hidden="true">↗</span></button></div>
+      <div class="ip-status" id="ip-status" role="status" aria-live="polite">点击查询时读取所需的本地网段，已读取的数据会缓存。IP 地址不会离开此设备。</div>
+      <div class="ip-results" id="ip-results" hidden></div>
+    </section>
+
+    <section class="panel" aria-labelledby="sources-title">
+      <div class="ip-section-head"><div><p class="kicker">LOCAL DATABASES</p><h2 id="sources-title">本地数据源</h2></div><span class="chip" id="source-total">3 个内置来源</span></div>
+      <p class="hint ip-source-intro">三个数据库已随项目保存。仅在查询时读取对应 IPv4 / IPv6 网段，无需选择文件。</p>
+      <div class="ip-source-grid">
+        <article class="ip-source-card" id="ip2region-source"><div class="ip-source-top"><strong>ip2region（内置）</strong><span class="ip-source-kind">IPv4 / IPv6 区域</span></div><p>提供国家、省市、运营商等字段，查询时按网段读取本地索引。</p><span class="ip-source-state" aria-live="polite">查询时加载</span></article>
+        <article class="ip-source-card" id="dbip-source"><div class="ip-source-top"><strong>DB-IP Lite Country（内置）</strong><span class="ip-source-kind">IPv4 / IPv6 国家</span></div><p>独立的国家级 IP 范围数据库，与 ip2region 的位置结果并列对照。</p><span class="ip-source-state" aria-live="polite">查询时加载</span></article>
+        <article class="ip-source-card" id="iptoasn-source"><div class="ip-source-top"><strong>IPtoASN（内置）</strong><span class="ip-source-kind">IPv4 / IPv6 ASN</span></div><p>公共领域 ASN 路由数据库，提供网络编号、国家代码及网络组织信息，与地理库独立对照。</p><span class="ip-source-state" aria-live="polite">查询时加载</span></article>
+      </div>
+      <p class="ip-attribution">DB-IP Lite 数据来源：<a href="https://db-ip.com/" target="_blank" rel="noreferrer">IP Geolocation by DB-IP</a> · CC BY 4.0</p>
+    </section>
+
+    <details class="panel ip-notes"><summary>开源项目、数据许可与准确性说明</summary><div class="ip-notes-body">
+      <ul>
+        <li><a href="https://github.com/lionsoul2014/ip2region" target="_blank" rel="noreferrer">lionsoul2014/ip2region</a>：离线 IP 到区域查询库，提供多语言 xdb 客户端（含 JavaScript，IPv4/IPv6）。随附原始 xdb 和查询代码，并预生成离线网段索引。</li>
+        <li><a href="https://db-ip.com/" target="_blank" rel="noreferrer">DB-IP Lite</a>：内置 2026 年 11 月国家数据库，许可为 CC BY 4.0。使用该来源结果时请保留 <a href="https://db-ip.com/" target="_blank" rel="noreferrer">IP Geolocation by DB-IP</a> 署名。</li>
+        <li><a href="https://iptoasn.com/" target="_blank" rel="noreferrer">IPtoASN</a>：内置合并 IPv4 / IPv6 ASN 数据库，采用 PDDL 1.0 公共领域许可；本地快照下载于 2026-12-01，查询时不会联网更新。</li>
+      </ul>
+      <p>IP 地理定位只能提供粗略网络注册地或数据库估计值，可能落在城市中心或运营商出口，不能用于确定个人或家庭地址。VPN、代理、移动网络、Anycast 和数据库更新时间都会造成差异；不同来源不一致时请保留为参考线索。</p>
+    </div></details>
+    <footer class="tool-footer">版权所有 Star Rain (GYY)</footer>
+  </main>
+  <script defer src="../assets/back-to-top.js?v=20261018-1"></script>
+</body>
+</html>

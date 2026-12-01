@@ -15,6 +15,7 @@
       ['二维码', 'qr.svg', '../qr-reader/index.html'],
     ]],
     ['数据处理', [
+      ['IP 地理位置', 'ip-lookup.svg', '../ip-lookup/index.html'],
       ['手机号归属地', 'phone-lookup.svg', '../phone-lookup/index.html'],
       ['Base64', 'base64.svg', '../base64/index.html'],
       ['图片 Base64', 'image-base64.svg', '../image-base64/index.html'],

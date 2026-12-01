@@ -22,7 +22,7 @@
 | <img src="assets/icons/signature.svg" width="20" alt=""> [文件格式速查](signatures/index.html) · <img src="assets/icons/hex-viewer.svg" width="20" alt=""> [十六进制查看器](hex-viewer/index.html) · <img src="assets/icons/metadata-viewer.svg" width="20" alt=""> [元数据查看](metadata-viewer/index.html) · <img src="assets/icons/file-disguise.svg" width="20" alt=""> [文件伪装分析](file-disguise/index.html)<br><br><img src="assets/icons/image-fix.svg" width="20" alt=""> [图片尺寸修复](image-fix/index.html) · <img src="assets/icons/exe-analysis.svg" width="20" alt=""> [EXE 静态分析](exe-analysis/index.html) · <img src="assets/icons/die.svg" width="20" alt=""> [DIE 查壳识别](die/index.html) · <img src="assets/icons/ca-certificate.svg" width="20" alt=""> [CA 证书分析](ca-certificate/index.html) | <img src="assets/icons/apk-file.svg" width="20" alt=""> [APK 元数据解析](apk/index.html) · <img src="assets/icons/qr.svg" width="20" alt=""> [二维码识别](qr-reader/index.html) |
 | 数据处理 | 资料检索 |
 |:--|:--|
-| <img src="assets/icons/phone-lookup.svg" width="20" alt=""> [手机号归属地](phone-lookup/index.html) · <img src="assets/icons/base64.svg" width="20" alt=""> [Base64 编解码](base64/index.html) · <img src="assets/icons/image-base64.svg" width="20" alt=""> [图片 Base64](image-base64/index.html) · <img src="assets/icons/timestamp.svg" width="20" alt=""> [时间戳转换](timestamp/index.html) · <img src="assets/icons/md5.svg" width="20" alt=""> [密文字典匹配](ciphertext/index.html) · <img src="assets/icons/hashcat.svg" width="20" alt=""> [HashCat 破解](hashcat/index.html) | <img src="assets/icons/linux-terminal.svg" width="20" alt=""> [Linux 指令检索](linux/index.html) · <img src="assets/icons/code-commands.svg" width="20" alt=""> [代码指令检索](code-commands/index.html) · <img src="assets/icons/windows.svg" width="20" alt=""> [Windows 配置指南](windows/index.html) |
+| <img src="assets/icons/ip-lookup.svg" width="20" alt=""> [IP 地理位置](ip-lookup/index.html) · <img src="assets/icons/phone-lookup.svg" width="20" alt=""> [手机号归属地](phone-lookup/index.html) · <img src="assets/icons/base64.svg" width="20" alt=""> [Base64 编解码](base64/index.html) · <img src="assets/icons/image-base64.svg" width="20" alt=""> [图片 Base64](image-base64/index.html) · <img src="assets/icons/timestamp.svg" width="20" alt=""> [时间戳转换](timestamp/index.html) · <img src="assets/icons/md5.svg" width="20" alt=""> [密文字典匹配](ciphertext/index.html) · <img src="assets/icons/hashcat.svg" width="20" alt=""> [HashCat 破解](hashcat/index.html) | <img src="assets/icons/linux-terminal.svg" width="20" alt=""> [Linux 指令检索](linux/index.html) · <img src="assets/icons/code-commands.svg" width="20" alt=""> [代码指令检索](code-commands/index.html) · <img src="assets/icons/windows.svg" width="20" alt=""> [Windows 配置指南](windows/index.html) |
 
 ## 🚀 快速启动
 
@@ -32,6 +32,8 @@
 - **Windows**：`launch.bat`
 
 启动脚本会在本机 `127.0.0.1` 打开网页服务，不需要 Python。也可以用 Chrome 或 Edge 直接打开根目录的 `index.html`；部分浏览器会限制从 `file://` 页面打开其他本地页面。若 macOS 浏览器显示 `ERR_ACCESS_DENIED`，请使用 `launch.command`。如果提示 Ruby/WEBrick 不可用，可尝试直接打开入口页。
+
+IP 地理位置查询使用 Web Worker 和本地数据库索引，需要通过启动脚本或其他本地静态服务打开。数据库已随仓库提供，无需联网下载或手动选择文件。
 
 ---
 
@@ -131,6 +133,26 @@ CA 证书分析位于 `ca-certificate/`，可粘贴单张或多张 PEM `CERTIFIC
 
 有效期仅与本机时间比较。工具不验证证书签名、信任链、主机名或吊销状态，也不联网获取 OCSP/CRL；未知扩展会显示 OID 和原始值，不会推断其语义。支持 DER 编码 X.509 证书，不支持 PKCS#7、PKCS#12 或私钥。
 
+### IP 地理位置查询
+
+页面位于 `ip-lookup/`，支持 IPv4 和 IPv6。输入地址并点击查询后，分别展示三个内置来源的命中记录；每个来源独立显示命中、未命中或载入失败，方便比较差异：
+
+| 内置来源 | 提供的信息 | 数据许可 |
+|:--|:--|:--|
+| [ip2region](https://github.com/lionsoul2014/ip2region) | 国家、省市、运营商、国家代码 | Apache-2.0 OR MIT |
+| [DB-IP Lite Country](https://db-ip.com/)（2026-11） | 国家代码 | CC BY 4.0，页面保留 DB-IP 署名 |
+| [IPtoASN](https://iptoasn.com/)（2026-12-01 下载快照） | ASN、网络组织、国家代码 | PDDL 1.0 |
+
+打开页面时不读取数据库。查询时只加载当前地址所在网段的二进制索引，在 Web Worker 中搜索，并在当前页面会话内缓存最多 12 个数据分片。密集网段会进一步拆分，浏览器无需全文解压、解析和排序 CSV/TSV；再次查询已缓存网段时直接复用数据。加载期间提供进度反馈，单个来源失败不影响其他来源返回结果。
+
+原始数据库保存在 `ip-lookup/data/`，预生成索引位于 `ip-lookup/data/indexed/`；原始查询代码、许可证和来源说明见 [第三方数据说明](ip-lookup/THIRD-PARTY-NOTICES.md)。索引和原始文件一同提交，普通使用无需安装依赖或执行构建。维护者替换原始数据库后，可在仓库根目录使用 Python 3 离线重建索引：
+
+```sh
+python3 scripts/build-ip-db.py
+```
+
+索引清单记录原始文件的 SHA-256。页面不自动联网更新数据库，查询使用随仓库提供的固定快照。IP 地理位置是粗略估计；ASN 的国家代码可能反映网络登记信息，与地理库不同。代理、VPN、移动网络、Anycast 和数据版本均可能造成差异，结果不能用于确定个人或家庭地址。
+
 ### 手机号归属地查询
 
 页面位于 `phone-lookup/`，附带 [jieeit/phone](https://github.com/jieeit/phone) 发布的截至 2026 年 5 月离线号段数据库（约 52 万条），按号码前 7 位查询省市及运营商；支持文本、VCF/vCard、LDIF、CSV/TSV、XLSX、XLS、ODS、JSON/JSONL、XML、HTML、SQL、日志、SQLite/Access 等多种格式的本地号码提取、去重、统计和 CSV 导出。多行粘贴和表格批量导入会逐条识别；疑似无效号码会单独列出，并保留来源和原文上下文。Office Open XML ZIP 文档可结构化读取；其他二进制数据库按可读文本尽力扫描，不保证提取压缩、加密或二进制字段。归属地表示号段登记地，不是持有人实时位置，携号转网也可能导致当前运营商与号段记录不一致。数据源及 MIT 许可证随 `phone-lookup/data/` 一同提供。
@@ -144,6 +166,8 @@ CA 证书分析位于 `ca-certificate/`，可粘贴单张或多张 PEM `CERTIFIC
 网页服务只绑定 127.0.0.1，不会向局域网或互联网开放。APK 结构、签名与内容清单由浏览器读取同一文件；只有 JADX 代码分析会把文件提交给本机服务。APK 文件和 JADX 生成的临时文件均在本机处理，不会上传到远程服务。DIE 查壳识别不调用任何本机程序，PE 字节和 DiE-JS 签名库都在浏览器 Web Worker 中处理。HashCat 破解工作台在浏览器内生成候选并用 Web Worker 验证哈希，不调用本机 HashCat，也不上传哈希或字典。除首次准备 JADX 便携运行包时从官方发行页和 Adoptium 下载文件外，其他页面不加载远程脚本、字体或 API。
 
 ## 开源致谢
+
+IP 地理位置查询感谢 [ip2region](https://github.com/lionsoul2014/ip2region)、[DB-IP](https://db-ip.com/) 和 [IPtoASN](https://iptoasn.com/) 提供离线数据及开源成果。DB-IP 数据署名为 [IP Geolocation by DB-IP](https://db-ip.com/)；各来源许可证、原始文件和衍生索引说明见 [ip-lookup/THIRD-PARTY-NOTICES.md](ip-lookup/THIRD-PARTY-NOTICES.md)。
 
 感谢 [JADX 项目](https://github.com/skylot/jadx)的维护者和贡献者提供优秀的 Android APK 反编译工具。本项目通过 JADX 进行本机 APK 静态分析；JADX 使用 Apache-2.0 许可证。便携运行包使用 [Adoptium Temurin](https://adoptium.net/) 提供的 Java 运行时，感谢 Adoptium 社区的维护和发布。
 
