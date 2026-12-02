@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#08111f">
+  <title>坐标区划查询 · SimplerForensics</title>
+  <link rel="stylesheet" href="../assets/style.css?v=20261112-3"><link rel="stylesheet" href="style.css?v=20261201-1"><link rel="stylesheet" href="../assets/typography.css?v=20261112-10">
+  <link rel="icon" href="../assets/favicon.ico"><script defer src="../assets/nav.js?v=20261202-2"></script><script type="module" src="app.js?v=20261201-1"></script>
+</head>
+<body><header class="topbar"><a class="brand" href="../index.html"><img class="brand-logo" src="../assets/icons/brand.svg" alt=""><span>SimplerForensics<small>LOCAL TOOLKIT</small></span></a><span class="local-badge"><i></i> 仅在本地运行</span></header>
+<main class="page-shell geo-shell">
+  <div class="breadcrumbs"><a href="../index.html">工具集</a><span>›</span><span>坐标区划查询</span></div>
+  <section class="page-heading"><div><p class="kicker">COORDINATE GEOLOCATION</p><h1>坐标区划查询</h1><p>输入经纬度，使用本地行政区划边界确定坐标所在地区。</p></div><span class="chip">离线查询 · 坐标不上传</span></section>
+  <section class="panel geo-query" aria-labelledby="geo-query-title"><div class="geo-head"><div><p class="kicker">QUICK LOOKUP</p><h2 id="geo-query-title">查询经纬度</h2></div><span class="subtle" id="data-state">尚未加载区划数据</span></div>
+    <label class="field-label" for="coordinate-input">坐标或地图链接</label><textarea class="field geo-input" id="coordinate-input" spellcheck="false" placeholder="例如：31.2304, 121.4737&#10;或 31°13′49.4″N 121°28′25.3″E&#10;支持纬度,经度 / 经度,纬度、DMS、Google Maps 链接"></textarea>
+    <div class="geo-actions"><button class="btn btn-primary" id="lookup-coordinate" type="button">查询区划 <span aria-hidden="true">↗</span></button><span class="hint">可粘贴多行坐标，每行一条；自动识别经纬顺序。</span></div>
+    <div class="geo-status" id="geo-status" role="status" aria-live="polite">先加载 GeoJSON 区划包，再输入坐标查询。查询完全在本机浏览器内完成。</div><div class="geo-results" id="geo-results" hidden></div>
+  </section>
+  <section class="panel"><div class="geo-head"><div><p class="kicker">OFFLINE BOUNDARIES</p><h2>离线区划数据包</h2></div><span class="chip">GeoJSON / ZIP</span></div>
+    <p>选择 GeoJSON 或 ZIP 格式的行政区边界文件。数据载入浏览器内存后即可离线查询。要精确到区县，请使用包含县级多边形的中国边界数据；国外数据精度取决于所选数据包的行政层级。</p>
+    <div class="geo-file-row"><label class="btn btn-secondary geo-file-label">选择区划文件<input id="boundary-file" type="file" accept=".json,.geojson,.zip,application/geo+json,application/json,application/zip"></label><span id="file-name" class="subtle">未选择文件</span></div>
+    <div class="geo-format"><strong>数据字段建议</strong><span>GeoJSON FeatureCollection，每个 Feature 表示一个行政区，属性中提供名称及层级字段（如 name、admin、level）。查询会从命中面要素提取可用的区划名称。</span></div>
+    <p class="geo-credit">GeoJSON 文件可由 QGIS、Natural Earth 或 geoBoundaries 等数据源导出。请确认数据授权允许离线分发和使用，并随数据保留来源及许可说明。</p>
+  </section>
+  <details class="panel geo-notes"><summary>坐标格式与精度说明</summary><div><ul><li>支持十进制度（DD）、度分秒（DMS）、度分（DM）、N/S/E/W 方向字母及 Google Maps 常见链接。</li><li>纯数字两列默认按纬度、经度解析；经度、纬度顺序也会根据数值范围自动判断。</li><li>结果取决于边界数据的精度和更新时间。边界附近、海上及争议地区可能存在误差；仅返回区划数据，不代表实际地址或法律边界结论。</li></ul></div></details>
+  <footer class="tool-footer">版权所有 Star Rain (GYY)</footer>
+</main><script defer src="../assets/back-to-top.js?v=20261018-1"></script></body></html>
