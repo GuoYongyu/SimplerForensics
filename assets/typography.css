@@ -19,6 +19,20 @@
    ========================================================================== */
 
 :root {
+  /* Shared semantic palette for every tool page. */
+  --ui-text: #16243a;
+  --ui-heading: #23364f;
+  --ui-body: #53677f;
+  --ui-muted: #718096;
+  --ui-quiet: #8794a5;
+  --ui-link: #2458b9;
+  --ui-link-hover: #1746a2;
+  --ui-border: #e5ebf2;
+  --ui-border-strong: #d5e0ec;
+  --ui-surface: #fff;
+  --ui-surface-soft: #f8fafd;
+  --ui-accent: #2864e8;
+
   /* Sans stack: system UI faces plus CJK sans fallbacks (never a serif/Songti). */
   --font-sans: "Inter", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI",
     "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC",
@@ -80,6 +94,10 @@ html {
   text-size-adjust: 100%;
 }
 
+body { color: var(--ui-text); }
+a { color: var(--ui-link); }
+a:hover { color: var(--ui-link-hover); }
+
 body {
   font-family: var(--font-sans);
   font-size: var(--fs-body);
@@ -105,6 +123,17 @@ p { font-size: var(--fs-body); }
 small { font-size: var(--fs-micro); }
 
 b, strong { font-weight: var(--fw-bold); }
+
+.page-heading h1, .windows-hero h1, .hero h1,
+.panel h2, .panel h3, .section-title h2,
+.tool-category-heading h2 { color: var(--ui-heading); }
+
+.page-heading p, .hero-copy, .panel p, .panel li,
+.intro-copy, .tool-card p { color: var(--ui-body); }
+
+.field-label, .inline-check { color: var(--ui-body); }
+.field, input, select, textarea { border-color: var(--ui-border-strong); }
+th { color: var(--ui-body); }
 
 em, i { font-style: italic; }
 
